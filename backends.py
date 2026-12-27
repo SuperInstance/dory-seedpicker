@@ -79,6 +79,80 @@ class HFBackend:
         return self.tok.decode(gen, skip_special_tokens=True), len(gen)
 
 
+class LlamaServerBackend:
+    """llama.cpp route — the only runtime that executes Dory2.0 today.
+
+    Requires a llama-server built with Dory2 support (ggml-org/
+    llama.cpp PR #32766, branch shan18/llama.cpp:nemotron-academia;
+    upstream has no dory2 arch and the fleet's Nov-2026 fork knows
+    only Dory1.0's "dory" arch). Loop count is a SERVER-LAUNCH setting
+    here, not a per-request field: the server is (re)launched with
+        --override-kv "dory2.num_loops=int:<k>,dory2.recurrent_kv_cache_mode=str:last_loop"
+    whenever k changes — the same pattern the fleet's Dory1.0 matrix
+    runs used (~/dory-lab/run_matrix.sh on the Thor). Prompts are sent
+    with reasoning off: the Dory1.0 lab found vendor reasoning mode
+    reaches answers and then fails to emit them inside the budget;
+    seed proposals are one-line outputs and must not be spent inside a
+    reasoning trace."""
+
+    name = "llama"
+
+    def __init__(self, server_bin, gguf_path, port=18123, ctx=8192):
+        self.bin = server_bin
+        self.gguf = gguf_path
+        self.port = port
+        self.ctx = ctx
+        self.proc = None
+        self.loops = None
+
+    def _launch(self, loops):
+        import subprocess
+        import time
+
+        self._stop()
+        cmd = [self.bin, "-m", self.gguf, "--port", str(self.port),
+               "-c", str(self.ctx), "--reasoning", "off",
+               "--override-kv",
+               f"dory2.num_loops=int:{loops},"
+               "dory2.recurrent_kv_cache_mode=str:last_loop"]
+        self.proc = subprocess.Popen(
+            cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for _ in range(90):
+            try:
+                with urllib.request.urlopen(
+                        f"http://127.0.0.1:{self.port}/health",
+                        timeout=3) as r:
+                    if r.status == 200:
+                        self.loops = loops
+                        return
+            except Exception:
+                time.sleep(2)
+        raise RuntimeError("llama-server did not become healthy")
+
+    def _stop(self):
+        if self.proc is not None:
+            self.proc.terminate()
+            try:
+                self.proc.wait(timeout=15)
+            except Exception:
+                self.proc.kill()
+            self.proc = None
+
+    def generate(self, prompt, loops, max_new_tokens=160):
+        if self.proc is None or self.loops != loops:
+            self._launch(loops)
+        body = {"prompt": prompt, "n_predict": max_new_tokens,
+                "temperature": 0, "cache_prompt": False}
+        req = urllib.request.Request(
+            f"http://127.0.0.1:{self.port}/completion",
+            data=json.dumps(body).encode(),
+            headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=900) as r:
+            data = json.loads(r.read())
+        return data.get("content", ""), data.get(
+            "tokens_predicted", 0)
+
+
 class HTTPBackend:
     name = "http"
 
@@ -155,6 +229,8 @@ def parse_seed(text):
 def make_backend(kind, **kw):
     if kind == "hf":
         return HFBackend(kw["model_dir"])
+    if kind == "llama":
+        return LlamaServerBackend(kw["server_bin"], kw["model"])
     if kind == "http":
         return HTTPBackend(kw["base_url"], kw["model"])
     if kind == "mock":

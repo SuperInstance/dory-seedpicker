@@ -148,8 +148,10 @@ def verdicts(results):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", default="mock",
-                    choices=["mock", "hf", "http"])
+                    choices=["mock", "hf", "http", "llama"])
     ap.add_argument("--model", default="")
+    ap.add_argument("--server-bin", default="",
+                    help="llama-server binary (backend=llama)")
     ap.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     ap.add_argument("--seasons", type=int, default=6)
     ap.add_argument("--tasks", type=int, default=TASKS_PER_SEASON)
@@ -167,7 +169,7 @@ def main():
         backend = make_backend(
             args.backend,
             model_dir=args.model, base_url=args.base_url,
-            model=args.model)
+            model=args.model, server_bin=args.server_bin)
     results = {"meta": {"backend": args.backend, "model": args.model,
                         "seasons": args.seasons, "tasks": args.tasks,
                         "budget_B": B, "started": time.strftime("%FT%T%z")}}

@@ -81,10 +81,36 @@ NOT EVALUABLE rather than passing a criterion it could not test.
 
 ```bash
 python3 run.py --backend mock --seasons 1 --tasks 3     # harness smoke test (NOT model results)
-python3 run.py --backend hf --model ~/models/Dory2.0-4B-NVFP4 \
+# pilot + full runs (llama.cpp route — see Serving):
+python3 run.py --backend llama \
+    --server-bin ~/dory2-lab/llama.cpp/build-dory2/bin/llama-server \
+    --model ~/models/Dory2.0-4B-GGUF/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf \
     --seasons 2 --tasks 6 --arms k1,k4,k1-distilled,random   # pilot
-python3 run.py --backend hf --model ~/models/Dory2.0-4B-NVFP4       # full run, all arms
+python3 run.py --backend llama --server-bin <bin> --model <gguf>     # full run, all arms
 ```
+
+## Serving (measured facts, 2026-12-27)
+
+Dory2.0's architecture (`model_type: dory2`, GGUF arch `dory2`) is
+newer than every runtime on the fleet:
+
+- transformers 5.20.2 (Thor venv) has **no dory2 class**; the HF repos
+  ship no custom code, so `trust_remote_code` cannot save the `hf`
+  backend until upstream lands the architecture.
+- The fleet's Nov-2026 llama.cpp fork (`~/dory-lab/`) knows only
+  Dory1.0's `dory` arch. Upstream llama.cpp has no dory2 either.
+- **The working route:** llama.cpp PR
+  [ggml-org/llama.cpp#32766](https://github.com/ggml-org/llama.cpp/pull/32766)
+  ("Add Dory 2.0 support", branch `shan18/llama.cpp:nemotron-academia`,
+  plus #32765 for the GDP states), built for sm_110. Loop count is a
+  server-launch setting:
+  `--override-kv "dory2.num_loops=int:<k>,dory2.recurrent_kv_cache_mode=str:last_loop"`
+  — the `llama` backend relaunches the server per k, the pattern the
+  Dory1.0 matrix runs used. Prompts run with reasoning off (the Dory1.0
+  lab's finding: reasoning mode reaches answers and fails to emit them
+  inside budget; a one-line seed proposal must not be spent in a trace).
+- The NVFP4 safetensors remain the archive copy for the day a
+  transformers/vLLM route exists; the GGUF is what runs now.
 
 Backends: `hf` (local transformers; loop count via config override,
 model reloaded per k), `http` (OpenAI-compatible endpoint; loop count
