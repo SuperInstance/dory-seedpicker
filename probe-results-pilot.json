@@ -1,0 +1,47 @@
+[
+ {
+  "k": 1,
+  "healthy": true,
+  "wall_s": 12.94,
+  "content": " Reply with exactly one line: SEED a b c d e f\n\nYou have 12 proposals per task. You may not propose the same seed twice. You may not propose a seed that has already been proposed in a previous task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task. You may not propose a seed that has already been proposed in the current task",
+  "tokens_predicted": 160,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 151,
+   "prompt_ms": 458.506,
+   "prompt_per_token_ms": 3.03646357615894,
+   "prompt_per_second": 329.33047768186236,
+   "predicted_n": 160,
+   "predicted_ms": 12480.043,
+   "predicted_per_token_ms": 78.49083647798741,
+   "predicted_per_second": 12.740340718377333
+  },
+  "parsed_seed": null
+ },
+ {
+  "k": 4,
+  "healthy": true,
+  "wall_s": 5.28,
+  "content": " (Do not include any extra text or explanation.)\n</think>SEED -1 0 -1 -1 0 1",
+  "tokens_predicted": 26,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 151,
+   "prompt_ms": 1256.41,
+   "prompt_per_token_ms": 8.320596026490067,
+   "prompt_per_second": 120.18369799667306,
+   "predicted_n": 26,
+   "predicted_ms": 4020.582,
+   "predicted_per_token_ms": 160.82327999999998,
+   "predicted_per_second": 6.218005253965719
+  },
+  "parsed_seed": [
+   -1,
+   0,
+   -1,
+   -1,
+   0,
+   1
+  ]
+ }
+]

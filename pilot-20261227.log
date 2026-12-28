@@ -1,0 +1,14 @@
+[geometry] k1: S1=0.0 S2=0.0  (1963s)
+[geometry] k4: S1=0.0 S2=0.0139  (3831s)
+[geometry] k1-distilled: S1=0.0 S2=0.0  (1714s)
+[geometry] random: S1=0.0139 S2=0.0  (0s)
+[scrambled] k1: S1=0.0 S2=0.0  (1711s)
+[scrambled] k4: S1=0.0 S2=0.0  (3932s)
+[scrambled] k1-distilled: S1=0.0 S2=0.0  (1800s)
+[scrambled] random: S1=0.0139 S2=0.0417  (0s)
+K1 SURVIVES: k4 cs/budget S2=0.0139 vs k1=0.0 (needs >=1.25x)
+K2 FIRES — geometry-learning claim dead: geometry slope=0.0139/season vs scrambled=0.0000
+K3 SURVIVES: best LLM cs/budget S2=0.0139 vs random=0.0 (needs >=1.5x)
+K4 NOT EVALUABLE (needs k1-distilled, k1, k4, >=4 seasons)
+K5 NOT EVALUABLE (needs k4 + k1-long, >=3 seasons)
+wrote results-20261227-225811.json
