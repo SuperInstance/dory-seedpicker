@@ -1,0 +1,161 @@
+{
+ "meta": {
+  "backend": "llama",
+  "model": "/home/caseydigennaro/models/Dory2.0-4B-GGUF/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16.gguf",
+  "seasons": 2,
+  "tasks": 6,
+  "budget_B": 12,
+  "started": "2026-12-27T18:49:00-0900"
+ },
+ "geometry": {
+  "k1__tokens": 22942,
+  "k1__wasted": 144,
+  "k1": [
+   {
+    "season": 1,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ],
+  "k4__tokens": 22151,
+  "k4__wasted": 140,
+  "k4": [
+   {
+    "season": 1,
+    "mean_best": -500000000.894,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -833333333.457,
+    "certified": 1,
+    "tasks": 6,
+    "cs_per_budget": 0.0139
+   }
+  ],
+  "k1-distilled__tokens": 22874,
+  "k1-distilled__wasted": 143,
+  "k1-distilled": [
+   {
+    "season": 1,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -833333333.712,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ],
+  "random": [
+   {
+    "season": 1,
+    "mean_best": -1.172,
+    "certified": 1,
+    "tasks": 6,
+    "cs_per_budget": 0.0139
+   },
+   {
+    "season": 2,
+    "mean_best": -1.255,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ]
+ },
+ "scrambled": {
+  "k1__tokens": 22942,
+  "k1__wasted": 144,
+  "k1": [
+   {
+    "season": 1,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ],
+  "k4__tokens": 22074,
+  "k4__wasted": 140,
+  "k4": [
+   {
+    "season": 1,
+    "mean_best": -333333334.575,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ],
+  "k1-distilled__tokens": 22942,
+  "k1-distilled__wasted": 144,
+  "k1-distilled": [
+   {
+    "season": 1,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   },
+   {
+    "season": 2,
+    "mean_best": -1000000000.0,
+    "certified": 0,
+    "tasks": 6,
+    "cs_per_budget": 0.0
+   }
+  ],
+  "random": [
+   {
+    "season": 1,
+    "mean_best": -1.022,
+    "certified": 1,
+    "tasks": 6,
+    "cs_per_budget": 0.0139
+   },
+   {
+    "season": 2,
+    "mean_best": -1.038,
+    "certified": 3,
+    "tasks": 6,
+    "cs_per_budget": 0.0417
+   }
+  ]
+ },
+ "verdicts": [
+  "K1 SURVIVES: k4 cs/budget S2=0.0139 vs k1=0.0 (needs >=1.25x)",
+  "K2 FIRES \u2014 geometry-learning claim dead: geometry slope=0.0139/season vs scrambled=0.0000",
+  "K3 SURVIVES: best LLM cs/budget S2=0.0139 vs random=0.0 (needs >=1.5x)",
+  "K4 NOT EVALUABLE (needs k1-distilled, k1, k4, >=4 seasons)",
+  "K5 NOT EVALUABLE (needs k4 + k1-long, >=3 seasons)"
+ ]
+}
